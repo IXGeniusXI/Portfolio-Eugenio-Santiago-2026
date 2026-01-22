@@ -1,0 +1,7 @@
+{
+  "name": "Eugenio Santiago Portfolio",
+  "description": "A minimalist, grid-based portfolio and shop for artist Eugenio Santiago, featuring integrated Gemini AI image editing.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}

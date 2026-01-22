@@ -1,0 +1,263 @@
+
+import React, { useState, useEffect, useMemo, useCallback } from 'react';
+import { ViewState, Project, Language } from './types';
+import { PROJECTS, QUOTES, TRANSLATIONS } from './siteData';
+import { ProjectCarousel } from './components/ProjectCarousel';
+import { Shop } from './components/Shop';
+import { GeminiEditor } from './components/GeminiEditor';
+import { ContactForm } from './components/ContactForm';
+import { Experiments } from './components/Experiments';
+
+const LogoIG = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square">
+    <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+  </svg>
+);
+
+const LogoFB = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square">
+    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path>
+  </svg>
+);
+
+const LogoBe = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square">
+    <path d="M9 12c2 0 4-1 4-3s-2-3-4-3H5v6h4zM9 18c2.5 0 5-1.5 5-4s-2.5-4-5-4H5v8h4z"></path>
+    <path d="M17 12h5"></path>
+  </svg>
+);
+
+const LogoWA = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 1 1-7.6-11.3 8.38 8.38 0 0 1 3.8.9L22 2l-1.5 5.5Z"/>
+  </svg>
+);
+
+const ScrambledNavItem: React.FC<{ label: string; active: boolean; onClick: () => void }> = ({ label, active, onClick }) => {
+  const [displayText, setDisplayText] = useState(label);
+  const chars = "!<>-_\\/[]{}—=+*^?#________";
+
+  const scramble = useCallback(() => {
+    let iteration = 0;
+    const interval = setInterval(() => {
+      setDisplayText(
+        label
+          .split("")
+          .map((char, index) => {
+            if (index < iteration) return label[index];
+            return chars[Math.floor(Math.random() * chars.length)];
+          })
+          .join("")
+      );
+      if (iteration >= label.length) clearInterval(interval);
+      iteration += 1 / 3;
+    }, 30);
+    return () => clearInterval(interval);
+  }, [label]);
+
+  // Atualiza o texto e dispara o efeito quando o label muda (troca de idioma)
+  useEffect(() => {
+    setDisplayText(label);
+    const stopScramble = scramble();
+    return () => stopScramble();
+  }, [label, scramble]);
+
+  return (
+    <button
+      onClick={onClick}
+      onMouseEnter={scramble}
+      className={`p-3 border-r border-current text-[10px] font-bold transition-all hover:bg-black hover:text-white uppercase tracking-tighter w-full h-full flex items-center justify-center ${active ? 'bg-black text-white' : ''}`}
+    >
+      {displayText}
+    </button>
+  );
+};
+
+const App: React.FC = () => {
+  const [currentView, setCurrentView] = useState<ViewState>(ViewState.WORK);
+  const [selectedProject, setSelectedProject] = useState<Project>(PROJECTS[0]);
+  const [darkMode, setDarkMode] = useState(false);
+  const [lang, setLang] = useState<Language>('EN');
+  const [currentTime, setCurrentTime] = useState(new Date());
+
+  const t = TRANSLATIONS[lang];
+  const quote = useMemo(() => QUOTES[Math.floor(Math.random() * QUOTES.length)], []);
+
+  useEffect(() => {
+    const timer = setInterval(() => setCurrentTime(new Date()), 1000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const formatTime = (date: Date) => {
+    const d = date.getDate().toString().padStart(2, '0');
+    const m = (date.getMonth() + 1).toString().padStart(2, '0');
+    const y = date.getFullYear();
+    const h = date.getHours().toString().padStart(2, '0');
+    const min = date.getMinutes().toString().padStart(2, '0');
+    return `${d}.${m}.${y} ${h}:${min}`;
+  };
+
+  const navItems = [
+    { label: t.nav.info, view: ViewState.INFO },
+    { label: t.nav.work, view: ViewState.WORK },
+    { label: t.nav.trials, view: ViewState.TRIALS },
+    { label: t.nav.shop, view: ViewState.SHOP },
+    { label: t.nav.contact, view: ViewState.CONTACT },
+  ];
+
+  return (
+    <div className={`min-h-screen flex flex-col transition-colors duration-300 ${darkMode ? 'bg-[#0a0a0a] text-white' : 'bg-white text-black'}`}>
+      
+      <div className={`m-4 flex-grow flex flex-col border ${darkMode ? 'border-white' : 'border-black'}`}>
+        
+        {/* HEADER */}
+        <header className={`grid grid-cols-12 border-b ${darkMode ? 'border-white' : 'border-black'}`}>
+          <div className={`col-span-12 md:col-span-7 py-3 px-6 border-r ${darkMode ? 'border-white' : 'border-black'} font-bold uppercase tracking-[0.2em] text-lg flex items-center justify-between`}>
+            <span>EUGENIO SANTIAGO</span>
+            <div className="flex gap-3 text-[9px] tracking-normal font-normal">
+              {(['EN', 'PT', 'DE', 'ES', 'IT'] as Language[]).map(l => (
+                <button key={l} onClick={() => setLang(l)} className={`hover:underline ${lang === l ? 'underline font-bold' : 'opacity-40'}`}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="col-span-12 md:col-span-5 grid grid-cols-6 h-full">
+            {navItems.map((item) => (
+              <ScrambledNavItem 
+                key={item.view} 
+                label={item.label} 
+                active={currentView === item.view} 
+                onClick={() => setCurrentView(item.view)} 
+              />
+            ))}
+            <div className={`flex items-center justify-center gap-2 p-1`}>
+               <button onClick={() => setDarkMode(false)} title="Light" className={`w-2.5 h-2.5 rounded-full border ${darkMode ? 'border-white opacity-40' : 'border-black bg-black'}`} />
+               <button onClick={() => setDarkMode(true)} title="Dark" className={`w-2.5 h-2.5 rounded-full border ${darkMode ? 'border-white bg-white' : 'border-black opacity-40'}`} />
+            </div>
+          </div>
+        </header>
+
+        {/* TICKER / BANNER */}
+        <div className={`grid grid-cols-12 border-b ${darkMode ? 'border-white' : 'border-black'} h-12 bg-transparent`}>
+          <div className={`col-span-12 md:col-span-7 border-r ${darkMode ? 'border-white' : 'border-black'} px-6 flex items-center text-[9px] uppercase tracking-wider gap-4 overflow-hidden`}>
+            <span className="whitespace-nowrap font-bold">:: BERLIN {formatTime(currentTime)} ::</span>
+            <div className="flex-grow relative overflow-hidden h-full flex items-center">
+              <div className="animate-marquee whitespace-nowrap">
+                {quote} &nbsp; • &nbsp; {quote}
+              </div>
+            </div>
+          </div>
+          <div className="hidden md:flex col-span-5 px-6 items-center justify-start text-[9px] font-bold uppercase tracking-tight h-full">
+            {t.available}
+          </div>
+        </div>
+
+        {/* MAIN GRID */}
+        <div className="flex-grow grid grid-cols-12 overflow-hidden">
+          
+          <div className={`col-span-12 md:col-span-7 border-r ${darkMode ? 'border-white' : 'border-black'} min-h-[500px] flex flex-col`}>
+            {currentView === ViewState.WORK ? (
+              <ProjectCarousel images={selectedProject.images} />
+            ) : currentView === ViewState.SHOP ? (
+              <Shop lang={lang} darkMode={darkMode} />
+            ) : currentView === ViewState.TRIALS ? (
+              <Experiments lang={lang} onOpenEditor={() => setCurrentView(ViewState.GEMINI_EDITOR)} />
+            ) : currentView === ViewState.GEMINI_EDITOR ? (
+              <GeminiEditor />
+            ) : currentView === ViewState.INFO ? (
+              <div className="p-12 h-full flex flex-col justify-center max-w-lg mx-auto">
+                <h2 className="text-4xl font-bold uppercase mb-8 leading-none">THE<br/>PRACTICE</h2>
+                <p className="text-xs uppercase leading-[1.8] tracking-widest text-justify">
+                  {t.bio}
+                </p>
+                <div className="mt-12 pt-8 border-t border-current flex gap-8">
+                  <div>
+                    <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Base</h4>
+                    <p className="text-[10px] font-bold">BERLIN, DE</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Founded</h4>
+                    <p className="text-[10px] font-bold">2014</p>
+                  </div>
+                </div>
+              </div>
+            ) : currentView === ViewState.CONTACT ? (
+              <ContactForm lang={lang} darkMode={darkMode} />
+            ) : null}
+          </div>
+
+          <div className="col-span-12 md:col-span-5 grid grid-cols-1 lg:grid-cols-2 h-full overflow-y-auto">
+            
+            <div className={`border-r ${darkMode ? 'border-white' : 'border-black'} p-6 flex flex-col gap-12`}>
+              <div>
+                <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.filter}</h3>
+                <ul className="text-[9px] font-bold space-y-2 opacity-60">
+                  {['ALL WORKS', 'PHOTOGRAPHY', 'DIGITAL', 'FURNITURE'].map(cat => (
+                    <li key={cat} className="cursor-pointer hover:opacity-100 hover:line-through transition-all">{cat}</li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.index}</h3>
+                <div className="flex flex-col gap-1">
+                  {PROJECTS.map(p => (
+                    <button 
+                      key={p.id} 
+                      onClick={() => { setSelectedProject(p); setCurrentView(ViewState.WORK); }}
+                      className={`text-left text-[9px] font-bold p-2 border border-current transition-all ${selectedProject.id === p.id ? 'bg-black text-white' : 'hover:bg-gray-50 hover:text-black'}`}
+                    >
+                      {p.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 flex flex-col gap-8">
+              <div>
+                <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.context}</h3>
+                <p className="text-[10px] leading-loose uppercase tracking-tight">
+                  {selectedProject.description[lang]}
+                </p>
+              </div>
+              <div>
+                <h3 className="text-[10px] font-bold uppercase mb-2 border-b border-current pb-1">{t.meta.timeline}</h3>
+                <p className="text-[10px] font-bold">{selectedProject.date}</p>
+              </div>
+              <div>
+                <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.network}</h3>
+                <div className="flex flex-wrap gap-5 pt-2">
+                  <a href="https://wa.me/4917656713562" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-all scale-110" title="WhatsApp"><LogoWA /></a>
+                  <a href="https://instagram.com/eugeniosanttiago" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-all scale-110" title="Instagram"><LogoIG /></a>
+                  <a href="https://www.behance.net/EugenioSantiago" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-all scale-110" title="Behance"><LogoBe /></a>
+                  <a href="https://facebook.com/eugeniosanttiago" target="_blank" rel="noopener noreferrer" className="hover:opacity-50 transition-all scale-110" title="Facebook"><LogoFB /></a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <footer className={`grid grid-cols-12 border-t ${darkMode ? 'border-white' : 'border-black'} h-12 bg-transparent shrink-0`}>
+          <div className="col-span-12 px-6 flex items-center justify-center text-[8px] font-bold uppercase tracking-[0.2em]">
+            <span className="mr-2 text-xs">©</span> {t.footer} {new Date().getFullYear()}
+          </div>
+        </footer>
+      </div>
+
+      <style>{`
+        @keyframes marquee {
+          0% { transform: translateX(0); }
+          100% { transform: translateX(-50%); }
+        }
+        .animate-marquee {
+          display: inline-block;
+          animation: marquee 30s linear infinite;
+        }
+      `}</style>
+    </div>
+  );
+};
+
+export default App;
