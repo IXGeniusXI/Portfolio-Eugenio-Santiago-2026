@@ -57,7 +57,6 @@ const ScrambledNavItem: React.FC<{ label: string; active: boolean; onClick: () =
     return () => clearInterval(interval);
   }, [label]);
 
-  // Atualiza o texto e dispara o efeito quando o label muda (troca de idioma)
   useEffect(() => {
     setDisplayText(label);
     const stopScramble = scramble();
@@ -81,9 +80,23 @@ const App: React.FC = () => {
   const [darkMode, setDarkMode] = useState(false);
   const [lang, setLang] = useState<Language>('EN');
   const [currentTime, setCurrentTime] = useState(new Date());
+  const [activeTag, setActiveTag] = useState<string>('ALL');
 
   const t = TRANSLATIONS[lang];
   const quote = useMemo(() => QUOTES[Math.floor(Math.random() * QUOTES.length)], []);
+
+  // Extração dinâmica de tags dos projetos
+  const availableTags = useMemo(() => {
+    const tags = new Set<string>();
+    PROJECTS.forEach(p => p.tags.forEach(tag => tags.add(tag)));
+    return ['ALL', ...Array.from(tags).sort()];
+  }, []);
+
+  // Filtragem de projetos baseada na tag ativa
+  const filteredProjects = useMemo(() => {
+    if (activeTag === 'ALL') return PROJECTS;
+    return PROJECTS.filter(p => p.tags.includes(activeTag));
+  }, [activeTag]);
 
   useEffect(() => {
     const timer = setInterval(() => setCurrentTime(new Date()), 1000);
@@ -192,16 +205,22 @@ const App: React.FC = () => {
             <div className={`border-r ${darkMode ? 'border-white' : 'border-black'} p-6 flex flex-col gap-12`}>
               <div>
                 <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.filter}</h3>
-                <ul className="text-[9px] font-bold space-y-2 opacity-60">
-                  {['ALL WORKS', 'PHOTOGRAPHY', 'DIGITAL', 'FURNITURE'].map(cat => (
-                    <li key={cat} className="cursor-pointer hover:opacity-100 hover:line-through transition-all">{cat}</li>
+                <ul className="text-[9px] font-bold space-y-2">
+                  {availableTags.map(tag => (
+                    <li 
+                      key={tag} 
+                      onClick={() => setActiveTag(tag)}
+                      className={`cursor-pointer transition-all hover:line-through uppercase ${activeTag === tag ? 'opacity-100 line-through' : 'opacity-40'}`}
+                    >
+                      {tag === 'ALL' ? 'ALL WORKS' : tag}
+                    </li>
                   ))}
                 </ul>
               </div>
               <div>
                 <h3 className="text-[10px] font-bold uppercase mb-4 border-b border-current pb-1">{t.meta.index}</h3>
                 <div className="flex flex-col gap-1">
-                  {PROJECTS.map(p => (
+                  {filteredProjects.map(p => (
                     <button 
                       key={p.id} 
                       onClick={() => { setSelectedProject(p); setCurrentView(ViewState.WORK); }}
@@ -210,6 +229,9 @@ const App: React.FC = () => {
                       {p.title}
                     </button>
                   ))}
+                  {filteredProjects.length === 0 && (
+                    <p className="text-[8px] uppercase opacity-40 p-2">No projects found</p>
+                  )}
                 </div>
               </div>
             </div>

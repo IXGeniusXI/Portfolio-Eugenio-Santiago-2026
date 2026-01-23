@@ -126,9 +126,9 @@ export const TRANSLATIONS = {
       thanks: "GRACIAS POR TU PEDIDO",
       confirmation: "Se ha enviado un correo de confirmación."
     },
-    contact: { title: "CONTACTO / CONSULTAS", name: "NOMBRE COMPLETO", email: "CORREO", subject: "ASSUNTO", message: "MENSAJE", send: "ENVIAR MENSAJE", success: "MENSAJE ENVIADO" },
+    contact: { title: "CONTACTO / CONSULTAS", name: "NOMBRE COMPLETO", email: "CORREO", subject: "ASSUNTO", message: "MENSAJE", send: "ENVIAR MEAJE", success: "MENSAJE ENVIADO" },
     meta: { timeline: "CRONOLOGÍA", system: "SISTEMA", network: "REDES", index: "ÍNDICE", filter: "FILTROS", context: "CONTEXTO" },
-    footer: "TODOS LOS DERECHOS RESERVADOS"
+    footer: "TODOS OS DIREITOS RESERVADOS"
   },
   IT: {
     bio: "Eugenio Santiago è un designer e artista visivo que utilizza l'interdisciplinarietà como perno del suo lavoro. Con lavori in pubblicità, moda e design, flirta con il mondo delle arti come artista contemporaneo. Residente a Berlino, in Germania, ha una formazione in design del prodotto, giornalismo, comunicazione sociale, arti visive, nuove tecnologie e arte. Nel tempo libero progetta mobili e crea oggetti disfunzionali per l'uso quotidiano.",
@@ -166,6 +166,24 @@ export const TRANSLATIONS = {
 
 export const PROJECTS: Project[] = [
   {
+    id: 'p0',
+    title: 'OBJ CASE STUDY',
+    category: 'CONCEPT DESIGN',
+    description: {
+      EN: 'A comprehensive study of object geometry and material behavior in virtual spaces.',
+      PT: 'Um estudo abrangente da geometria de objetos e comportamento de materiais em espaços virtuais.',
+      DE: 'Eine umfassende Studie über Objektgeometrie und Materialverhalten in virtuellen Räumen.',
+      ES: 'Un estudio exhaustivo de la geometría de los objetos y el comportamiento de los materiales en espacios virtuales.',
+      IT: 'Uno studio completo della geometria degli oggetti e del comportamento dei materiali negli spazi virtuali.'
+    },
+    date: '25.02.2025',
+    tags: ['concept', '3d', 'product', 'design'],
+    images: [
+      'https://images.unsplash.com/photo-1633356122544-f134324a6cee?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1614850523296-d8c1af93d400?auto=format&fit=crop&q=80&w=1200'
+    ]
+  },
+  {
     id: 'p1',
     title: 'STILLNESS IN BERLIN',
     category: 'PHOTOGRAPHY',
@@ -173,17 +191,14 @@ export const PROJECTS: Project[] = [
       EN: 'A study of architectural silence in modern Berlin during the early morning hours.',
       PT: 'Um estudo do silêncio arquitetônico na Berlim moderna durante as primeiras horas da manhã.',
       DE: 'Eine Studie über architektonische Stille im modernen Berlin in den frühen Morgenstunden.',
-      ES: 'Un estudo del silencio arquitectónico en el Berlín moderno durante las primeras horas de la mañana.',
+      ES: 'Un estudo del silencio arquitectónico en el Berlín moderno durante las primeiras horas de la mañana.',
       IT: 'Uno studio sul silenzio architettonico nella Berlino moderna durante le prime ore del mattino.'
     },
     date: '09.01.2025',
-    tags: ['MINIMALISM', 'URBAN', 'ARCHITECTURE'],
+    tags: ['art', 'online', 'design'],
     images: [
       'https://images.unsplash.com/photo-1599940824399-b87987cb9724?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1546726747-cd21b3a99e3a?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&q=80&w=1200'
     ]
   },
   {
@@ -198,11 +213,9 @@ export const PROJECTS: Project[] = [
       IT: 'Esplorazione di pattern geometrici attraverso la generazione algoritmica.'
     },
     date: '15.12.2024',
-    tags: ['GEOMETRIC', 'GENERATIVE', 'BLACK & WHITE'],
+    tags: ['art', 'concept', 'design', 'website'],
     images: [
-      'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1550684847-75bdda21cc95?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1550684848-02d369f694e9?auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1550684848-fac1c5b4e853?auto=format&fit=crop&q=80&w=1200'
     ]
   },
   {
@@ -217,10 +230,9 @@ export const PROJECTS: Project[] = [
       IT: 'Una serie di oggetti quotidiani reimmaginati con geometrie impossibili o poco pratiche.'
     },
     date: '20.02.2025',
-    tags: ['PRODUCT', 'ART', 'FURNITURE'],
+    tags: ['furniture', 'product', 'design', '3d'],
     images: [
-      'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&q=80&w=1200',
-      'https://images.unsplash.com/photo-1540932239986-30128078f3c5?auto=format&fit=crop&q=80&w=1200'
+      'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&q=80&w=1200'
     ]
   }
 ];
@@ -333,7 +345,7 @@ export const PRODUCTS: Product[] = [
     id: 'pr8',
     name: { EN: 'Berlin Light', PT: 'Luz de Berlim', DE: 'Berliner Licht', ES: 'Luz de Berlín', IT: 'Luce di Berlino' },
     price: 350.00,
-    description: { EN: 'Long exposure photography of Potsdamer Platz.', PT: 'Fotografia de longa exposição da Potsdamer Platz.', DE: 'Langzeitfotografie vom Potsdamer Platz.', ES: 'Fotografía de larga exposición de Potsdamer Platz.', IT: 'Fotografia a lunga esposizione di Potsdamer Platz.' },
+    description: { EN: 'Long exposure photography of Potsdamer Platz.', PT: 'Fotografia de longa exposição da Potsdamer Platz.', DE: 'Langzeitfotografie vom Potsdamer Platz.', ES: 'Fotografía de larga exposição de Potsdamer Platz.', IT: 'Fotografia a lunga esposizione di Potsdamer Platz.' },
     technique: { EN: 'Chromogenic Print', PT: 'Impressão Cromogênica', DE: 'Cromogener Druck', ES: 'Impresión Cromogénica', IT: 'Stampa Cromogenica' },
     year: '2023',
     edition: '1/15',
@@ -341,7 +353,6 @@ export const PRODUCTS: Product[] = [
   }
 ];
 
-// Fix: Added missing QUOTES export required by App.tsx.
 export const QUOTES = [
   "Form follows function, but art follows no one.",
   "Minimalism is not a lack of something, but a perfect amount of everything.",
