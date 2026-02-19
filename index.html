@@ -5,6 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>EUGENIO SANTIAGO | Portfolio</title>
+    <meta name="description" content="Eugenio Santiago — Designer & Visual Artist based in Berlin. Interdisciplinary practice spanning product design, photography, digital art, and furniture design.">
+    <meta name="theme-color" content="#000000">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap" rel="stylesheet">
     <style>
@@ -13,7 +15,7 @@
             background-color: #fff;
             color: #000;
         }
-        /* Custom scrollbar to match minimalist aesthetic */
+        /* Custom scrollbar — light mode */
         ::-webkit-scrollbar {
             width: 4px;
             height: 4px;
@@ -23,6 +25,24 @@
         }
         ::-webkit-scrollbar-thumb {
             background: #000;
+        }
+        /* Dark mode scrollbar */
+        .dark-scrollbar ::-webkit-scrollbar-track,
+        .dark-scrollbar::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+        .dark-scrollbar ::-webkit-scrollbar-thumb,
+        .dark-scrollbar::-webkit-scrollbar-thumb {
+            background: #fff;
+        }
+        /* Selection */
+        ::selection {
+            background: #000;
+            color: #fff;
+        }
+        .dark-selection ::selection {
+            background: #fff;
+            color: #000;
         }
     </style>
 <script type="importmap">

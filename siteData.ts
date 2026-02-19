@@ -99,7 +99,7 @@ export const TRANSLATIONS = {
     footer: "ALLE RECHTE VORBEHALTEN"
   },
   ES: {
-    bio: "Eugenio Santiago es un diseñador y artista visual que trabaja con la interdisciplinariedad como eje de su obra. Con trabajos en publicidad, moda y diseño, coquetea con el mundo de las artes como artista contemporáneo. Radicado en Berlín, Alemania, tiene formación en diseño de productos, periodismo, comunicación social, artes visuais, nuevas tecnologías y arte. En su tiempo libre diseña muebles y crea objetos disfuncionais para el uso diario.",
+    bio: "Eugenio Santiago es un diseñador y artista visual que trabaja con la interdisciplinariedad como eje de su obra. Con trabajos en publicidad, moda y diseño, coquetea con el mundo de las artes como artista contemporáneo. Radicado en Berlín, Alemania, tiene formación en diseño de productos, periodismo, comunicación social, artes visuales, nuevas tecnologías y arte. En su tiempo libre diseña muebles y crea objetos disfuncionales para el uso diario.",
     available: "DISPONIBLE PARA PROYECTOS • HABLEMOS.",
     nav: { info: "INFO", work: "TRABAJOS", trials: "ENSAYOS", shop: "TIENDA", contact: "CONTACTO" },
     shop: { 
@@ -107,7 +107,7 @@ export const TRANSLATIONS = {
       cart: "CARRITO", 
       buy: "AÑADIR", 
       total: "TOTAL", 
-      pay: "PAGAR COM STRIPE", 
+      pay: "PAGAR CON STRIPE", 
       secure: "PAGO SEGURO", 
       summary: "RESUMEN",
       tech: "TÉCNICA",
@@ -126,12 +126,12 @@ export const TRANSLATIONS = {
       thanks: "GRACIAS POR TU PEDIDO",
       confirmation: "Se ha enviado un correo de confirmación."
     },
-    contact: { title: "CONTACTO / CONSULTAS", name: "NOMBRE COMPLETO", email: "CORREO", subject: "ASSUNTO", message: "MENSAJE", send: "ENVIAR MEAJE", success: "MENSAJE ENVIADO" },
+    contact: { title: "CONTACTO / CONSULTAS", name: "NOMBRE COMPLETO", email: "CORREO", subject: "ASUNTO", message: "MENSAJE", send: "ENVIAR MENSAJE", success: "MENSAJE ENVIADO" },
     meta: { timeline: "CRONOLOGÍA", system: "SISTEMA", network: "REDES", index: "ÍNDICE", filter: "FILTROS", context: "CONTEXTO" },
-    footer: "TODOS OS DIREITOS RESERVADOS"
+    footer: "TODOS LOS DERECHOS RESERVADOS"
   },
   IT: {
-    bio: "Eugenio Santiago è un designer e artista visivo que utilizza l'interdisciplinarietà como perno del suo lavoro. Con lavori in pubblicità, moda e design, flirta con il mondo delle arti come artista contemporaneo. Residente a Berlino, in Germania, ha una formazione in design del prodotto, giornalismo, comunicazione sociale, arti visive, nuove tecnologie e arte. Nel tempo libero progetta mobili e crea oggetti disfunzionali per l'uso quotidiano.",
+    bio: "Eugenio Santiago è un designer e artista visivo che utilizza l'interdisciplinarietà come perno del suo lavoro. Con lavori in pubblicità, moda e design, flirta con il mondo delle arti come artista contemporaneo. Residente a Berlino, in Germania, ha una formazione in design del prodotto, giornalismo, comunicazione sociale, arti visive, nuove tecnologie e arte. Nel tempo libero progetta mobili e crea oggetti disfunzionali per l'uso quotidiano.",
     available: "DISPONIBILE PER PROGETTI • PARLIAMO.",
     nav: { info: "INFO", work: "LAVORI", trials: "PROVE", shop: "NEGOZIO", contact: "CONTATTO" },
     shop: { 
@@ -191,7 +191,7 @@ export const PROJECTS: Project[] = [
       EN: 'A study of architectural silence in modern Berlin during the early morning hours.',
       PT: 'Um estudo do silêncio arquitetônico na Berlim moderna durante as primeiras horas da manhã.',
       DE: 'Eine Studie über architektonische Stille im modernen Berlin in den frühen Morgenstunden.',
-      ES: 'Un estudo del silencio arquitectónico en el Berlín moderno durante las primeiras horas de la mañana.',
+      ES: 'Un estudio del silencio arquitectónico en el Berlín moderno durante las primeras horas de la mañana.',
       IT: 'Uno studio sul silenzio architettonico nella Berlino moderna durante le prime ore del mattino.'
     },
     date: '09.01.2025',
@@ -226,13 +226,84 @@ export const PROJECTS: Project[] = [
       EN: 'A series of everyday objects re-imagined with impossible or impractical geometries.',
       PT: 'Uma série de objetos cotidianos reimaginados com geometrias impossíveis ou impraticáveis.',
       DE: 'Eine Serie von Alltagsgegenständen, neu interpretiert mit unmöglichen oder unpraktischen Geometrien.',
-      ES: 'Una serie de objetos cotidianos reimaginados con geometrías impossíveis ou pouco práticas.',
+      ES: 'Una serie de objetos cotidianos reimaginados con geometrías imposibles o poco prácticas.',
       IT: 'Una serie di oggetti quotidiani reimmaginati con geometrie impossibili o poco pratiche.'
     },
     date: '20.02.2025',
     tags: ['furniture', 'product', 'design', '3d'],
     images: [
       'https://images.unsplash.com/photo-1538688525198-9b88f6f53126?auto=format&fit=crop&q=80&w=1200'
+    ]
+  },
+  {
+    id: 'p4',
+    title: 'MONOCHROME SERIES',
+    category: 'PHOTOGRAPHY',
+    description: {
+      EN: 'Black and white explorations of light, shadow, and texture in urban environments.',
+      PT: 'Explorações em preto e branco de luz, sombra e textura em ambientes urbanos.',
+      DE: 'Schwarz-Weiß-Erkundungen von Licht, Schatten und Textur in urbanen Umgebungen.',
+      ES: 'Exploraciones en blanco y negro de luz, sombra y textura en entornos urbanos.',
+      IT: 'Esplorazioni in bianco e nero di luce, ombra e texture in ambienti urbani.'
+    },
+    date: '03.11.2024',
+    tags: ['art', 'photography', 'online'],
+    images: [
+      'https://images.unsplash.com/photo-1546726747-cd21b3a99e3a?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&q=80&w=1200'
+    ]
+  },
+  {
+    id: 'p5',
+    title: 'VITRA IDENTITY',
+    category: 'BRAND IDENTITY',
+    description: {
+      EN: 'Visual identity system developed for Vitra\'s 2024 exhibition program.',
+      PT: 'Sistema de identidade visual desenvolvido para o programa de exposições 2024 da Vitra.',
+      DE: 'Visuelles Identitätssystem für das Ausstellungsprogramm 2024 von Vitra.',
+      ES: 'Sistema de identidad visual desarrollado para el programa de exposiciones 2024 de Vitra.',
+      IT: 'Sistema di identità visiva sviluppato per il programma espositivo 2024 di Vitra.'
+    },
+    date: '18.06.2024',
+    tags: ['branding', 'design', 'concept'],
+    images: [
+      'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&q=80&w=1200'
+    ]
+  },
+  {
+    id: 'p6',
+    title: 'SPATIAL TENSION',
+    category: 'INSTALLATION',
+    description: {
+      EN: 'Site-specific installation exploring the tension between architectural space and human scale.',
+      PT: 'Instalação site-specific explorando a tensão entre espaço arquitetônico e escala humana.',
+      DE: 'Ortsspezifische Installation, die die Spannung zwischen architektonischem Raum und menschlichem Maßstab erforscht.',
+      ES: 'Instalación site-specific que explora la tensión entre el espacio arquitectónico y la escala humana.',
+      IT: 'Installazione site-specific che esplora la tensione tra spazio architettonico e scala umana.'
+    },
+    date: '22.09.2024',
+    tags: ['art', 'concept', '3d'],
+    images: [
+      'https://images.unsplash.com/photo-1541701494587-cb58502866ab?auto=format&fit=crop&q=80&w=1200'
+    ]
+  },
+  {
+    id: 'p7',
+    title: 'EDITORIAL SYSTEMS',
+    category: 'EDITORIAL DESIGN',
+    description: {
+      EN: 'Typographic and layout systems for independent publishing projects.',
+      PT: 'Sistemas tipográficos e de layout para projetos de publicação independente.',
+      DE: 'Typografische und Layout-Systeme für unabhängige Verlagsprojekte.',
+      ES: 'Sistemas tipográficos y de maquetación para proyectos de publicación independiente.',
+      IT: 'Sistemi tipografici e di layout per progetti editoriali indipendenti.'
+    },
+    date: '05.03.2024',
+    tags: ['design', 'concept', 'website'],
+    images: [
+      'https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=1200',
+      'https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&q=80&w=1200'
     ]
   }
 ];
@@ -255,6 +326,18 @@ export const EXPERIMENTS: Experiment[] = [
     title: { EN: "AI INTERFACE", PT: "INTERFACE IA", DE: "KI SCHNITTSTELLE", ES: "INTERFAZ IA", IT: "INTERFACCIA IA" },
     image: "https://images.unsplash.com/photo-1620641788421-7a1c342ea42e?auto=format&fit=crop&q=80&w=800",
     description: { EN: "Digital transformation using Gemini models.", PT: "Transformação digital usando modelos Gemini.", DE: "Digitale Transformation mit Gemini-Modellen.", ES: "Transformación digital con modelos Gemini.", IT: "Trasformazione digitale con modelli Gemini." }
+  },
+  {
+    id: 'exp4',
+    title: { EN: "NOISE FIELD #02", PT: "CAMPO DE RUÍDO #02", DE: "RAUSCHFELD #02", ES: "CAMPO DE RUIDO #02", IT: "CAMPO DI RUMORE #02" },
+    image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&q=80&w=800",
+    description: { EN: "Perlin noise visualizations at varying scales.", PT: "Visualizações de ruído Perlin em escalas variadas.", DE: "Perlin-Rausch-Visualisierungen in verschiedenen Maßstäben.", ES: "Visualizaciones de ruido Perlin a escalas variables.", IT: "Visualizzazioni di rumore Perlin a scale variabili." }
+  },
+  {
+    id: 'exp5',
+    title: { EN: "MATERIAL STUDY", PT: "ESTUDO DE MATERIAL", DE: "MATERIALSTUDIE", ES: "ESTUDIO DE MATERIAL", IT: "STUDIO MATERIALE" },
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85f82e?auto=format&fit=crop&q=80&w=800",
+    description: { EN: "Digital textures mimicking organic surfaces.", PT: "Texturas digitais imitando superfícies orgânicas.", DE: "Digitale Texturen, die organische Oberflächen nachahmen.", ES: "Texturas digitales que imitan superficies orgánicas.", IT: "Texture digitali che imitano superfici organiche." }
   }
 ];
 
@@ -268,7 +351,7 @@ export const PRODUCTS: Product[] = [
       PT: 'Impressão de alta qualidade em edição limitada em papel de museu.',
       DE: 'Limitierte Auflage hochwertiger Druck auf Museumsqualitätspapier.',
       ES: 'Lámina de alta calidad en edición limitada sobre papel de museo.',
-      IT: 'Stampa di alta qualità in edição limitata su carta museale.'
+      IT: 'Stampa di alta qualità in edizione limitata su carta museale.'
     },
     technique: { EN: 'Giclée Print', PT: 'Impressão Giclée', DE: 'Giclée-Druck', ES: 'Impresión Giclée', IT: 'Stampa Giclée' },
     year: '2024',
@@ -345,7 +428,7 @@ export const PRODUCTS: Product[] = [
     id: 'pr8',
     name: { EN: 'Berlin Light', PT: 'Luz de Berlim', DE: 'Berliner Licht', ES: 'Luz de Berlín', IT: 'Luce di Berlino' },
     price: 350.00,
-    description: { EN: 'Long exposure photography of Potsdamer Platz.', PT: 'Fotografia de longa exposição da Potsdamer Platz.', DE: 'Langzeitfotografie vom Potsdamer Platz.', ES: 'Fotografía de larga exposição de Potsdamer Platz.', IT: 'Fotografia a lunga esposizione di Potsdamer Platz.' },
+    description: { EN: 'Long exposure photography of Potsdamer Platz.', PT: 'Fotografia de longa exposição da Potsdamer Platz.', DE: 'Langzeitfotografie vom Potsdamer Platz.', ES: 'Fotografía de larga exposición de Potsdamer Platz.', IT: 'Fotografia a lunga esposizione di Potsdamer Platz.' },
     technique: { EN: 'Chromogenic Print', PT: 'Impressão Cromogênica', DE: 'Cromogener Druck', ES: 'Impresión Cromogénica', IT: 'Stampa Cromogenica' },
     year: '2023',
     edition: '1/15',

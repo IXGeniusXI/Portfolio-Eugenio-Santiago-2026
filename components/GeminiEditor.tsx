@@ -3,12 +3,18 @@ import React, { useState, useCallback } from 'react';
 import { geminiService } from '../services/geminiService';
 import { Button } from './Button';
 
-export const GeminiEditor: React.FC = () => {
+interface GeminiEditorProps {
+  darkMode?: boolean;
+}
+
+export const GeminiEditor: React.FC<GeminiEditorProps> = ({ darkMode }) => {
   const [image, setImage] = useState<string | null>(null);
   const [prompt, setPrompt] = useState('');
   const [isProcessing, setIsProcessing] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isDragging, setIsDragging] = useState(false);
+
+  const borderColor = darkMode ? 'border-white' : 'border-black';
 
   const handleFile = (file: File) => {
     if (file && file.type.startsWith('image/')) {
@@ -62,7 +68,7 @@ export const GeminiEditor: React.FC = () => {
 
   return (
     <div className="p-8 h-full flex flex-col max-w-4xl mx-auto">
-      <div className="border-b border-current pb-4 mb-8">
+      <div className={`border-b ${borderColor} pb-4 mb-8`}>
         <h2 className="text-2xl font-bold uppercase tracking-tighter">GEMINI ART EDITOR</h2>
         <p className="text-[10px] uppercase opacity-60">TRANSFORM IMAGES USING GOOGLE AI</p>
       </div>
@@ -74,7 +80,10 @@ export const GeminiEditor: React.FC = () => {
             onDragLeave={onDragLeave}
             onDrop={onDrop}
             className={`relative border-2 border-dashed transition-all duration-300 p-1 aspect-square flex flex-col items-center justify-center cursor-pointer group
-              ${isDragging ? 'border-black bg-gray-100 scale-[0.98]' : 'border-current/20 hover:border-current'}
+              ${isDragging 
+                ? (darkMode ? 'border-white bg-white/10 scale-[0.98]' : 'border-black bg-gray-100 scale-[0.98]')
+                : `${darkMode ? 'border-white/20 hover:border-white' : 'border-black/20 hover:border-black'}`
+              }
             `}
             onClick={() => document.getElementById('fileInput')?.click()}
           >
@@ -98,7 +107,9 @@ export const GeminiEditor: React.FC = () => {
             
             {isDragging && (
               <div className="absolute inset-0 bg-black/5 flex items-center justify-center pointer-events-none">
-                <p className="text-[10px] font-bold uppercase tracking-[0.3em] bg-white px-4 py-2 border border-black shadow-2xl">DROP NOW</p>
+                <p className={`text-[10px] font-bold uppercase tracking-[0.3em] px-4 py-2 border shadow-2xl ${
+                  darkMode ? 'bg-[#0a0a0a] border-white' : 'bg-white border-black'
+                }`}>DROP NOW</p>
               </div>
             )}
           </div>
@@ -116,7 +127,9 @@ export const GeminiEditor: React.FC = () => {
           <div className="space-y-2">
             <label className="text-[10px] font-bold uppercase tracking-widest opacity-60">MODIFICATION PROMPT</label>
             <textarea 
-              className="w-full h-40 p-5 border border-current bg-transparent focus:bg-gray-50/5 focus:outline-none text-xs leading-relaxed uppercase placeholder:opacity-30"
+              className={`w-full h-40 p-5 border ${borderColor} bg-transparent focus:outline-none text-xs leading-relaxed uppercase placeholder:opacity-30 ${
+                darkMode ? 'focus:bg-white/5' : 'focus:bg-gray-50'
+              }`}
               placeholder="E.G., 'ADD A RETRO GLITCH EFFECT' OR 'CONVERT TO A MINIMALIST CHARCOAL SKETCH'"
               value={prompt}
               onChange={(e) => setPrompt(e.target.value)}
@@ -124,6 +137,7 @@ export const GeminiEditor: React.FC = () => {
           </div>
 
           <Button 
+            darkMode={darkMode}
             className="w-full py-5 text-[11px]" 
             onClick={handleEdit} 
             disabled={isProcessing || !image || !prompt}
@@ -137,7 +151,7 @@ export const GeminiEditor: React.FC = () => {
             </div>
           )}
 
-          <div className="mt-8 border-t border-current/10 pt-6">
+          <div className={`mt-8 border-t ${darkMode ? 'border-white/10' : 'border-black/10'} pt-6`}>
             <h3 className="text-[10px] font-bold uppercase mb-4 tracking-[0.2em]">PROTOCOL</h3>
             <ul className="text-[9px] space-y-3 list-none pl-0 opacity-50 uppercase tracking-tight">
               <li className="flex gap-3"><span>01</span> <span>UPLOAD SOURCE ASSET VIA DRAG OR SELECTION.</span></li>
