@@ -39,6 +39,7 @@ export interface CartItem extends Omit<Product, 'name' | 'description' | 'techni
 export enum ViewState {
   WORK = 'WORK',
   INFO = 'INFO',
+  RESEARCH = 'RESEARCH',
   TRIALS = 'TRIALS',
   SHOP = 'SHOP',
   CONTACT = 'CONTACT',

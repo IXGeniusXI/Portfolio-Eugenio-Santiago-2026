@@ -7,6 +7,7 @@ import { Shop } from './components/Shop';
 import { GeminiEditor } from './components/GeminiEditor';
 import { ContactForm } from './components/ContactForm';
 import { Experiments } from './components/Experiments';
+import { Research } from './components/Research';
 
 const LogoIG = () => (
   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="square">
@@ -35,7 +36,7 @@ const LogoWA = () => (
   </svg>
 );
 
-const ScrambledNavItem: React.FC<{ label: string; active: boolean; onClick: () => void }> = ({ label, active, onClick }) => {
+const ScrambledNavItem: React.FC<{ label: string; active: boolean; onClick: () => void; darkMode?: boolean }> = ({ label, active, onClick, darkMode }) => {
   const [displayText, setDisplayText] = useState(label);
   const chars = "!<>-_\\/[]{}—=+*^?#________";
 
@@ -67,7 +68,11 @@ const ScrambledNavItem: React.FC<{ label: string; active: boolean; onClick: () =
     <button
       onClick={onClick}
       onMouseEnter={scramble}
-      className={`p-3 border-r border-current text-[10px] font-bold transition-all hover:bg-black hover:text-white uppercase tracking-tighter w-full h-full flex items-center justify-center ${active ? 'bg-black text-white' : ''}`}
+      className={`p-3 border-r border-current text-[10px] font-bold transition-all uppercase tracking-tighter w-full h-full flex items-center justify-center ${
+        active 
+          ? (darkMode ? 'bg-white text-black' : 'bg-black text-white') 
+          : (darkMode ? 'hover:bg-white hover:text-black' : 'hover:bg-black hover:text-white')
+      }`}
     >
       {displayText}
     </button>
@@ -115,6 +120,7 @@ const App: React.FC = () => {
   const navItems = [
     { label: t.nav.info, view: ViewState.INFO },
     { label: t.nav.work, view: ViewState.WORK },
+    { label: t.nav.research, view: ViewState.RESEARCH },
     { label: t.nav.trials, view: ViewState.TRIALS },
     { label: t.nav.shop, view: ViewState.SHOP },
     { label: t.nav.contact, view: ViewState.CONTACT },
@@ -135,13 +141,14 @@ const App: React.FC = () => {
               ))}
             </div>
           </div>
-          <div className="col-span-12 md:col-span-5 grid grid-cols-6 h-full">
+          <div className="col-span-12 md:col-span-5 grid grid-cols-7 h-full">
             {navItems.map((item) => (
               <ScrambledNavItem 
                 key={item.view} 
                 label={item.label} 
                 active={currentView === item.view} 
-                onClick={() => setCurrentView(item.view)} 
+                onClick={() => setCurrentView(item.view)}
+                darkMode={darkMode}
               />
             ))}
             <div className={`flex items-center justify-center gap-2 p-1`}>
@@ -171,27 +178,37 @@ const App: React.FC = () => {
           
           <div className={`col-span-12 md:col-span-7 border-r ${darkMode ? 'border-white' : 'border-black'} min-h-[500px] flex flex-col`}>
             {currentView === ViewState.WORK ? (
-              <ProjectCarousel images={selectedProject.images} />
+              <ProjectCarousel images={selectedProject.images} darkMode={darkMode} />
             ) : currentView === ViewState.SHOP ? (
               <Shop lang={lang} darkMode={darkMode} />
+            ) : currentView === ViewState.RESEARCH ? (
+              <Research lang={lang} darkMode={darkMode} />
             ) : currentView === ViewState.TRIALS ? (
-              <Experiments lang={lang} onOpenEditor={() => setCurrentView(ViewState.GEMINI_EDITOR)} />
+              <Experiments lang={lang} darkMode={darkMode} onOpenEditor={() => setCurrentView(ViewState.GEMINI_EDITOR)} />
             ) : currentView === ViewState.GEMINI_EDITOR ? (
               <GeminiEditor />
             ) : currentView === ViewState.INFO ? (
-              <div className="p-12 h-full flex flex-col justify-center max-w-lg mx-auto">
+              <div className="p-12 h-full flex flex-col justify-center max-w-lg mx-auto overflow-y-auto">
                 <h2 className="text-4xl font-bold uppercase mb-8 leading-none">THE<br/>PRACTICE</h2>
                 <p className="text-xs uppercase leading-[1.8] tracking-widest text-justify">
                   {t.bio}
                 </p>
-                <div className="mt-12 pt-8 border-t border-current flex gap-8">
+                <div className="mt-12 pt-8 border-t border-current grid grid-cols-2 md:grid-cols-4 gap-6">
                   <div>
                     <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Base</h4>
-                    <p className="text-[10px] font-bold">BERLIN, DE</p>
+                    <p className="text-[10px] font-bold">LEIPZIG / BERLIN</p>
                   </div>
                   <div>
                     <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Founded</h4>
                     <p className="text-[10px] font-bold">2014</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Institution</h4>
+                    <p className="text-[10px] font-bold">LEIPZIG UNIVERSITY</p>
+                  </div>
+                  <div>
+                    <h4 className="text-[8px] font-bold opacity-50 mb-2 uppercase">Focus</h4>
+                    <p className="text-[10px] font-bold">AI & AESTHETICS</p>
                   </div>
                 </div>
               </div>
@@ -224,7 +241,11 @@ const App: React.FC = () => {
                     <button 
                       key={p.id} 
                       onClick={() => { setSelectedProject(p); setCurrentView(ViewState.WORK); }}
-                      className={`text-left text-[9px] font-bold p-2 border border-current transition-all ${selectedProject.id === p.id ? 'bg-black text-white' : 'hover:bg-gray-50 hover:text-black'}`}
+                      className={`text-left text-[9px] font-bold p-2 border border-current transition-all ${
+                        selectedProject.id === p.id 
+                          ? (darkMode ? 'bg-white text-black' : 'bg-black text-white') 
+                          : (darkMode ? 'hover:bg-gray-800' : 'hover:bg-gray-50 hover:text-black')
+                      }`}
                     >
                       {p.title}
                     </button>

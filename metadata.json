@@ -1,6 +1,6 @@
 {
-  "name": "Eugenio Santiago Portfolio",
-  "description": "A minimalist, grid-based portfolio and shop for artist Eugenio Santiago, featuring integrated Gemini AI image editing.",
+  "name": "Eugenio Santiago — Design & Research",
+  "description": "A minimalist, grid-based portfolio for José Eugênio Soares Santiago — doctoral researcher at Leipzig University, designer, and visual artist. Features integrated Gemini AI image editing, multilingual support, and academic research showcase.",
   "requestFramePermissions": [
     "camera"
   ]
