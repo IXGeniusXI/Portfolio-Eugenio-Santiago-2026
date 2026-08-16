@@ -1,20 +1,30 @@
-<div align="center">
-<img width="1200" height="475" alt="GHBanner" src="https://github.com/user-attachments/assets/0aa67016-6eaf-458a-adb2-6e31a0763ed6" />
-</div>
+# Eugenio Santiago — Portfolio
 
-# Run and deploy your AI Studio app
+Portfolio minimalista, grid-based, para o artista e Creative Director Eugenio Santiago — com loja integrada e edição de imagem via Gemini AI.
 
-This contains everything you need to run your app locally.
+**Live:** [ai.studio/apps/drive/1XB0dIcMHQ-ClDBbQ8oGWZQK2kXhr_Mzu](https://ai.studio/apps/drive/1XB0dIcMHQ-ClDBbQ8oGWZQK2kXhr_Mzu)
 
-View your app in AI Studio: https://ai.studio/apps/drive/1XB0dIcMHQ-ClDBbQ8oGWZQK2kXhr_Mzu
+## Features
 
-## Run Locally
+- Grid de projetos com carousel (`ProjectCarousel`)
+- Loja integrada (`Shop`, `CartIcon`)
+- Editor de imagem com Gemini AI (`GeminiEditor`)
+- Formulário de contato (`ContactForm`)
 
-**Prerequisites:**  Node.js
+## Stack
 
+React + TypeScript + Vite, integrado à Gemini API.
 
-1. Install dependencies:
-   `npm install`
-2. Set the `GEMINI_API_KEY` in [.env.local](.env.local) to your Gemini API key
-3. Run the app:
-   `npm run dev`
+## Rodando localmente
+
+**Pré-requisitos:** Node.js
+
+1. Instale as dependências:
+   ```bash
+   npm install
+   ```
+2. Defina `GEMINI_API_KEY` em `.env.local` (não commitar este arquivo)
+3. Rode o projeto:
+   ```bash
+   npm run dev
+   ```
